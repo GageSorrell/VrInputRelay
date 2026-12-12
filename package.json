@@ -1,0 +1,38 @@
+{
+  "name": "quest-input-forwarder-monorepo",
+  "description": "Expose your PC's keyboard as if it is a Bluetooth keyboard for your Quest headset.",
+  "private": true,
+  "homepage": "https://github.com/GageSorrell/QuestInputForwarder",
+  "workspaces": [
+    "./Application",
+    "./Package",
+    "./Script/*"
+  ],
+  "version": "1.0.0",
+  "author": {
+    "name": "Gage Sorrell",
+    "email": "gage@sorrell.sh",
+    "url": "https://sorrell.sh"
+  },
+  "bugs": {
+    "email": "gage@sorrell.sh",
+    "url": "https://github.com/GageSorrell/QuestInputForwarder/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GageSorrell/QuestInputForwarder.git"
+  },
+  "engines": {
+    "node": "26.15.0",
+    "npm": ">=12.0.2"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@eslint/eslintrc": "3.3.6",
+    "@sorrell/eslint-config": "2.5.0",
+    "eslint": "9.39.5",
+    "react-native": "0.86.2",
+    "typescript": "^6.0.2"
+  }
+}

@@ -10,6 +10,7 @@ internal static class HelperProtocol
 {
     internal const int Version = 1;
     internal const int MaxLineLength = 64 * 1024;
+    // Share the lock with helpers from previous releases.
     internal const string ProviderLockName = @"Global\QuestInputForwarder.Provider";
 
     internal static readonly string[] Commands =
@@ -20,6 +21,8 @@ internal static class HelperProtocol
         "device.unpair",
         "advertising.start",
         "advertising.stop",
+        "pairing.start",
+        "pairing.stop",
         "session.start",
         "session.stop",
         "key.test",
@@ -44,8 +47,9 @@ internal static class HelperProtocol
             var root = document.RootElement;
             if (root.ValueKind != JsonValueKind.Object)
                 return HelperParseResult.Fail(null, "MalformedCommand", "A command must be a JSON object.");
-            if (!root.TryGetProperty("id", out var idElement) || !idElement.TryGetInt64(out long id) || id < 1 ||
-                id > 9007199254740991)
+            // TryGetInt64 throws for non-numbers, so check the kind first.
+            if (!root.TryGetProperty("id", out var idElement) || idElement.ValueKind != JsonValueKind.Number ||
+                !idElement.TryGetInt64(out long id) || id < 1 || id > 9007199254740991)
                 return HelperParseResult.Fail(null, "MalformedCommand", "A command needs a positive integer id.");
 
             string? name = null;

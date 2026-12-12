@@ -1,5 +1,5 @@
 {
-    "name": "quest-input-forwarder",
+    "name": "vr-input-relay",
     "version": "0.1.0",
     "description": "Forward the Windows keyboard to a Quest headset as a Bluetooth LE keyboard.",
     "license": "MIT",
@@ -10,8 +10,36 @@
     },
     "type": "module",
     "private": true,
+    "bin": {
+        "vr-input-relay": "./Distribution/Main.js"
+    },
+    "exports": {
+        ".": "./Distribution/Index.js"
+    },
+    "files": [
+        "Distribution"
+    ],
+    "engines": {
+        "node": "26.15.0"
+    },
+    "os": [
+        "win32"
+    ],
+    "cpu": [
+        "x64"
+    ],
+    "scripts": {
+        "build": "npm run build:helper && tsc --project tsconfig.build.json",
+        "build:helper": "dotnet build KeyboardPrototype/KeyboardPrototype.csproj -c Release",
+        "check": "tsc --project tsconfig.json --noEmit",
+        "lint": "eslint Source Test",
+        "test": "node --test --test-concurrency=1 \"Test/**/*.test.ts\" && dotnet run --project KeyboardPrototype.Tests -c Release"
+    },
     "dependencies": {
         "@effect/platform-node": "4.2.1",
         "effect": "4.2.1"
+    },
+    "devDependencies": {
+        "@types/node": "26.6.12"
     }
 }

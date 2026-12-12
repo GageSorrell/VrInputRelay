@@ -1,0 +1,25 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "Quest Input Forwarder",
+	"Description": "Manage Windows keyboard forwarding to a paired Quest headset from Unreal Editor.",
+	"Category": "Virtual Reality",
+	"CreatedBy": "Gage Sorrell",
+	"CreatedByURL": "https://sorrell.sh",
+	"EnabledByDefault": false,
+	"CanContainContent": false,
+	"Modules": [
+		{
+			"Name": "QuestInputForwarder",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "QuestInputForwarderEditor",
+			"Type": "Editor",
+			"LoadingPhase": "PostEngineInit",
+			"PlatformAllowList": ["Win64"]
+		}
+	]
+}

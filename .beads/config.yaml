@@ -74,4 +74,4 @@
 dolt:
     shared-server: true
 sync:
-    remote: "git@github.com:GageSorrell/QuestInputForwarder.git"
+    remote: "git@github.com:GageSorrell/VrInputRelay.git"

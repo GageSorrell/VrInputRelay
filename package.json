@@ -1,8 +1,8 @@
 {
-  "name": "quest-input-forwarder-monorepo",
+  "name": "vr-input-relay-monorepo",
   "description": "Expose your PC's keyboard as if it is a Bluetooth keyboard for your Quest headset.",
   "private": true,
-  "homepage": "https://github.com/GageSorrell/QuestInputForwarder",
+  "homepage": "https://github.com/GageSorrell/VrInputRelay",
   "workspaces": [
     "./Application",
     "./Package",
@@ -16,18 +16,27 @@
   },
   "bugs": {
     "email": "gage@sorrell.sh",
-    "url": "https://github.com/GageSorrell/QuestInputForwarder/issues"
+    "url": "https://github.com/GageSorrell/VrInputRelay/issues"
   },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/GageSorrell/QuestInputForwarder.git"
+    "url": "git+https://github.com/GageSorrell/VrInputRelay.git"
   },
   "engines": {
     "node": "26.15.0",
     "npm": ">=12.0.2"
   },
   "type": "module",
+  "scripts": {
+    "build": "npm run build --workspace=vr-input-relay && npm run build --workspace=vr-input-relay-app",
+    "test": "npm test --workspace=vr-input-relay && npm test --workspace=vr-input-relay-app",
+    "lint": "npm run lint --workspace=vr-input-relay",
+    "precli": "npm run build --workspace=vr-input-relay",
+    "cli": "node Package/Distribution/Main.js",
+    "preapp": "npm run build --workspace=vr-input-relay",
+    "app": "npm start --workspace=vr-input-relay-app"
+  },
   "devDependencies": {
     "@eslint/eslintrc": "3.3.6",
     "@sorrell/eslint-config": "2.5.0",

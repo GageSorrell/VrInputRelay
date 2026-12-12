@@ -8,5 +8,6 @@
   <ItemGroup>
     <Compile Include="../KeyboardPrototype/KeyboardSession.cs" Link="KeyboardSession.cs" />
     <Compile Include="../KeyboardPrototype/KeyboardReport.cs" Link="KeyboardReport.cs" />
+    <Compile Include="../KeyboardPrototype/HelperProtocol.cs" Link="HelperProtocol.cs" />
   </ItemGroup>
 </Project>

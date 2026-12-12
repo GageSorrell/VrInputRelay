@@ -31,7 +31,7 @@ try
         return HelperExit.Success;
 
     using var provider = ProviderLock.TryAcquire()
-        ?? throw new InvalidOperationException("Another QuestInputForwarder provider is already running.");
+        ?? throw new InvalidOperationException("Another VrInputRelay provider is already running.");
     await KeyboardConsole.RunAsync();
     return HelperExit.Success;
 }
@@ -54,7 +54,7 @@ static async Task<int> RunServiceAsync(int? parentPid)
         using var provider = ProviderLock.TryAcquire();
         if (provider is null)
         {
-            HelperService.Fatal(writer, "ProviderBusy", "Another QuestInputForwarder provider is already running.");
+            HelperService.Fatal(writer, "ProviderBusy", "Another VrInputRelay provider is already running.");
             return HelperExit.ProviderBusy;
         }
 

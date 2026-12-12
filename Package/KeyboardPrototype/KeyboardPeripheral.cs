@@ -48,6 +48,7 @@ internal sealed partial class KeyboardPeripheral : IAsyncDisposable
     private readonly GattLocalCharacteristic report;
     private readonly GattLocalCharacteristic boot;
     private readonly KeyboardPeers peers;
+    private readonly QuestPairing pairing = new();
     private readonly SemaphoreSlim advertising = new(1);
     private TaskCompletionSource? pendingStart;
     private string? selectedId;
@@ -167,11 +168,22 @@ internal sealed partial class KeyboardPeripheral : IAsyncDisposable
         }
     }
 
+    internal async Task StartPairingAsync()
+    {
+        EnsureCaptureStopped();
+        await StopPairingAsync();
+        await StartAdvertisingAsync(discoverable: true);
+        pairing.Start();
+    }
+
+    internal Task StopPairingAsync() => pairing.StopAsync();
+
     internal async Task StopAdvertisingAsync()
     {
         await advertising.WaitAsync();
         try
         {
+            await StopPairingAsync();
             await StopAdvertisingCoreAsync();
         }
         finally

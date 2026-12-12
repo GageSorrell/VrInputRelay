@@ -1,0 +1,8 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="VrInputRelay.App/VrInputRelay.App.csproj" />
+  <Project Path="VrInputRelay.Core/VrInputRelay.Core.csproj" />
+  <Project Path="VrInputRelay.Tests/VrInputRelay.Tests.csproj" />
+</Solution>

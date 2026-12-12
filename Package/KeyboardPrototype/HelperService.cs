@@ -156,6 +156,14 @@ internal sealed class HelperService(ProtocolWriter writer, AdapterInfo adapter, 
                     await peripheral.StopAdvertisingAsync();
                     writer.Success(command.Id, WriteState);
                     break;
+                case "pairing.start":
+                    await peripheral.StartPairingAsync();
+                    writer.Success(command.Id, WriteState);
+                    break;
+                case "pairing.stop":
+                    await peripheral.StopPairingAsync();
+                    writer.Success(command.Id);
+                    break;
                 case "session.start":
                 {
                     bool changed = !peripheral.CaptureActive;

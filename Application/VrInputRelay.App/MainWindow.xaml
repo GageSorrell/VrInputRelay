@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="VrInputRelay.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:VrInputRelay.App"
+    xmlns:vm="using:VrInputRelay.Core.ViewModels"
+    Title="VR Input Relay">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid x:Name="AppTitleBar" Padding="16,0,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                <Image Source="Assets/AppIcon.png" Width="16" Height="16" />
+                <TextBlock Text="VR Input Relay" Style="{StaticResource CaptionTextBlockStyle}" VerticalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel MaxWidth="720" Padding="24,4,24,24" Spacing="8">
+
+                <InfoBar
+                    IsOpen="{x:Bind ViewModel.IsNoticeOpen, Mode=TwoWay}"
+                    Severity="{x:Bind local:Converters.Severity(ViewModel.NoticeSeverity), Mode=OneWay}"
+                    Title="{x:Bind ViewModel.NoticeTitle, Mode=OneWay}"
+                    Message="{x:Bind ViewModel.NoticeMessage, Mode=OneWay}">
+                    <InfoBar.ActionButton>
+                        <Button
+                            Content="Retry"
+                            Command="{x:Bind ViewModel.RetryCommand}"
+                            Visibility="{x:Bind ViewModel.IsServiceFailed, Mode=OneWay}" />
+                    </InfoBar.ActionButton>
+                    <ItemsRepeater
+                        Margin="0,0,0,12"
+                        ItemsSource="{x:Bind local:Converters.Numbered(ViewModel.NoticeSteps), Mode=OneWay}"
+                        Visibility="{x:Bind local:Converters.VisibleWhenAny(ViewModel.NoticeSteps), Mode=OneWay}">
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <TextBlock Text="{x:Bind}" TextWrapping="Wrap" Margin="0,2" />
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+                </InfoBar>
+
+                <TextBlock Text="Status" Style="{StaticResource SectionHeaderStyle}" />
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Style="{StaticResource CardStyle}">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid VerticalAlignment="Top">
+                                <FontIcon Glyph="&#xE702;" FontSize="20" />
+                                <FontIcon
+                                    Glyph="&#xE73E;" FontSize="10" Margin="0,0,-8,-8"
+                                    HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                    Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                                    Visibility="{x:Bind ViewModel.RadioOk, Mode=OneWay}" />
+                            </Grid>
+                            <StackPanel Grid.Column="1" Spacing="2">
+                                <TextBlock Text="Bluetooth" Style="{StaticResource SecondaryTextStyle}" />
+                                <TextBlock Text="{x:Bind ViewModel.Radio.Title, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                <TextBlock Text="{x:Bind ViewModel.Radio.Detail, Mode=OneWay}" Style="{StaticResource SecondaryTextStyle}" />
+                                <ItemsRepeater
+                                    Margin="0,6,0,0"
+                                    ItemsSource="{x:Bind local:Converters.Numbered(ViewModel.Radio.Steps), Mode=OneWay}"
+                                    Visibility="{x:Bind local:Converters.VisibleWhenAny(ViewModel.Radio.Steps), Mode=OneWay}">
+                                    <ItemsRepeater.ItemTemplate>
+                                        <DataTemplate x:DataType="x:String">
+                                            <TextBlock Text="{x:Bind}" Style="{StaticResource SecondaryTextStyle}" Margin="0,2" />
+                                        </DataTemplate>
+                                    </ItemsRepeater.ItemTemplate>
+                                </ItemsRepeater>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid VerticalAlignment="Top">
+                                <FontIcon Glyph="&#xE765;" FontSize="20" />
+                                <FontIcon
+                                    Glyph="&#xE73E;" FontSize="10" Margin="0,0,-8,-8"
+                                    HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                    Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                                    Visibility="{x:Bind ViewModel.HeadsetOk, Mode=OneWay}" />
+                            </Grid>
+                            <StackPanel Grid.Column="1" Spacing="2">
+                                <TextBlock Text="Headset" Style="{StaticResource SecondaryTextStyle}" />
+                                <TextBlock Text="{x:Bind ViewModel.Headset.Title, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                <TextBlock Text="{x:Bind ViewModel.Headset.Detail, Mode=OneWay}" Style="{StaticResource SecondaryTextStyle}" />
+                                <ItemsRepeater
+                                    Margin="0,6,0,0"
+                                    ItemsSource="{x:Bind local:Converters.Numbered(ViewModel.Headset.Steps), Mode=OneWay}"
+                                    Visibility="{x:Bind local:Converters.VisibleWhenAny(ViewModel.Headset.Steps), Mode=OneWay}">
+                                    <ItemsRepeater.ItemTemplate>
+                                        <DataTemplate x:DataType="x:String">
+                                            <TextBlock Text="{x:Bind}" Style="{StaticResource SecondaryTextStyle}" Margin="0,2" />
+                                        </DataTemplate>
+                                    </ItemsRepeater.ItemTemplate>
+                                </ItemsRepeater>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <TextBlock Text="Headset" Style="{StaticResource SectionHeaderStyle}" />
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ComboBox
+                                x:Name="DeviceList"
+                                HorizontalAlignment="Stretch"
+                                PlaceholderText="{x:Bind local:Converters.DevicePlaceholder(ViewModel.HasDevices), Mode=OneWay}"
+                                ItemsSource="{x:Bind ViewModel.Devices}"
+                                SelectedItem="{x:Bind ViewModel.SelectedDevice, Mode=OneWay}"
+                                IsEnabled="{x:Bind ViewModel.CanChooseDevice, Mode=OneWay}"
+                                SelectionChanged="OnDeviceSelectionChanged"
+                                AutomationProperties.Name="Headset that receives typing">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:DeviceItem">
+                                        <StackPanel>
+                                            <TextBlock Text="{x:Bind Name, Mode=OneWay}" />
+                                            <TextBlock Text="{x:Bind StatusLabel, Mode=OneWay}" Style="{StaticResource SecondaryTextStyle}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <Button Grid.Column="1" VerticalAlignment="Stretch" Command="{x:Bind ViewModel.PairCommand}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE710;" FontSize="14" />
+                                    <TextBlock Text="Pair a headset" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button
+                                Content="Forget headset"
+                                IsEnabled="{x:Bind ViewModel.CanForgetDevice, Mode=OneWay}"
+                                Click="OnForgetHeadset" />
+                            <Button
+                                Content="Reset Bluetooth and pair"
+                                IsEnabled="{x:Bind ViewModel.CanRetryPairing, Mode=OneWay}"
+                                Click="OnRetryPairing" />
+                        </StackPanel>
+
+                        <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.IsPairing, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <ProgressRing IsActive="{x:Bind ViewModel.IsPairing, Mode=OneWay}" Width="20" Height="20" />
+                                <TextBlock Text="{x:Bind ViewModel.PairingStatus, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <ItemsRepeater ItemsSource="{x:Bind local:Converters.Numbered(ViewModel.PairingSteps)}">
+                                <ItemsRepeater.ItemTemplate>
+                                    <DataTemplate x:DataType="x:String">
+                                        <TextBlock Text="{x:Bind}" TextWrapping="Wrap" Margin="0,2" />
+                                    </DataTemplate>
+                                </ItemsRepeater.ItemTemplate>
+                            </ItemsRepeater>
+                            <Button Content="Cancel pairing" Command="{x:Bind ViewModel.CancelPairingCommand}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Forwarding" Style="{StaticResource SectionHeaderStyle}" />
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Spacing="6" VerticalAlignment="Center">
+                                <TextBlock Text="Type on your headset with this PC's keyboard." Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                    <Border Style="{StaticResource KeycapStyle}">
+                                        <TextBlock Text="Ctrl" Style="{StaticResource CaptionTextBlockStyle}" />
+                                    </Border>
+                                    <Border Style="{StaticResource KeycapStyle}">
+                                        <TextBlock Text="Alt" Style="{StaticResource CaptionTextBlockStyle}" />
+                                    </Border>
+                                    <Border Style="{StaticResource KeycapStyle}">
+                                        <TextBlock Text="F12" Style="{StaticResource CaptionTextBlockStyle}" />
+                                    </Border>
+                                    <TextBlock Text="stops forwarding and restores Windows typing." Style="{StaticResource SecondaryTextStyle}" VerticalAlignment="Center" Margin="4,0,0,0" />
+                                </StackPanel>
+                                <TextBlock Text="{x:Bind ViewModel.StartHint, Mode=OneWay}" Style="{StaticResource SecondaryTextStyle}" Visibility="{x:Bind ViewModel.HasStartHint, Mode=OneWay}" />
+                            </StackPanel>
+                            <Grid Grid.Column="1" VerticalAlignment="Center">
+                                <Button
+                                    MinWidth="168" Padding="16,8"
+                                    Style="{StaticResource AccentButtonStyle}"
+                                    Command="{x:Bind ViewModel.StartForwardingCommand}"
+                                    Visibility="{x:Bind ViewModel.ShowStart, Mode=OneWay}">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <FontIcon Glyph="&#xE768;" FontSize="14" />
+                                        <TextBlock Text="Start forwarding" />
+                                    </StackPanel>
+                                </Button>
+                                <Button
+                                    MinWidth="168" Padding="16,8"
+                                    Command="{x:Bind ViewModel.StopForwardingCommand}"
+                                    Visibility="{x:Bind ViewModel.IsForwarding, Mode=OneWay}">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <FontIcon Glyph="&#xE71A;" FontSize="14" />
+                                        <TextBlock Text="Stop forwarding" />
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+                        </Grid>
+
+                        <InfoBar
+                            IsOpen="{x:Bind ViewModel.IsForwarding, Mode=OneWay}"
+                            IsClosable="False"
+                            Severity="Success"
+                            Title="Forwarding"
+                            Message="Windows typing is paused and your keystrokes go to the headset. Press Ctrl+Alt+F12 to stop." />
+
+                        <HyperlinkButton Padding="0" Command="{x:Bind ViewModel.SendTestKeyCommand}" Content="Send a test key (the letter A)" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Settings" Style="{StaticResource SectionHeaderStyle}" />
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="8">
+                        <ToggleSwitch x:Name="MonochromeTrayIconSwitch" Header="Monochrome tray icon" />
+                        <InfoBar
+                            x:Name="TrayIconSettingsError"
+                            Severity="Error"
+                            Title="Couldn’t save the tray icon setting" />
+                    </StackPanel>
+                </Border>
+
+                <Expander
+                    Margin="0,8,0,0"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch"
+                    Header="Diagnostics">
+                    <StackPanel Spacing="8">
+                        <TextBlock
+                            Style="{StaticResource SecondaryTextStyle}"
+                            Text="Private: kept in memory on this PC and cleared when the app exits. It never contains keystrokes, and Bluetooth addresses are shortened." />
+                        <ListView
+                            x:Name="DiagnosticsList"
+                            Height="220"
+                            SelectionMode="None"
+                            ItemsSource="{x:Bind ViewModel.Diagnostics.Entries}">
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DiagnosticEntry">
+                                    <TextBlock
+                                        Text="{x:Bind Display}"
+                                        FontFamily="Cascadia Mono, Consolas"
+                                        FontSize="12"
+                                        TextWrapping="Wrap"
+                                        IsTextSelectionEnabled="True" />
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                        <Button Content="Copy diagnostics" Click="OnCopyDiagnostics" />
+                    </StackPanel>
+                </Expander>
+
+                <Grid Margin="4,8,0,0" ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock
+                        Style="{StaticResource SecondaryTextStyle}"
+                        VerticalAlignment="Center"
+                        Text="Closing this window keeps VR Input Relay in the notification area." />
+                    <HyperlinkButton Grid.Column="1" Content="Quit" Click="OnQuit" />
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

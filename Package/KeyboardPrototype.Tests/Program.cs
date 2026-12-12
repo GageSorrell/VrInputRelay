@@ -102,6 +102,7 @@ Equal(2, forwarded.Count, "A standalone Alt tap still forwards");
 EqualReport([4, 0, 0, 0, 0, 0, 0, 0], forwarded[0], "Alt tap down");
 EqualReport([0, 0, 0, 0, 0, 0, 0, 0], forwarded[1], "Alt tap up");
 Console.WriteLine("Keyboard session and capture report checks passed.");
+await HelperProtocolChecks.RunAsync();
 
 static void Equal<T>(T expected, T actual, string scenario)
 {

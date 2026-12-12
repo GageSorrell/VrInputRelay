@@ -1,0 +1,23 @@
+{
+    "name": "vr-input-relay-app",
+    "version": "0.1.0",
+    "description": "WinUI 3 desktop wrapper and tray controls for vr-input-relay.",
+    "license": "MIT",
+    "author": {
+        "name": "Gage Sorrell",
+        "email": "gage@sorrell.sh",
+        "url": "https://sorrell.sh"
+    },
+    "private": true,
+    "os": [
+        "win32"
+    ],
+    "cpu": [
+        "x64"
+    ],
+    "scripts": {
+        "build": "dotnet build VrInputRelay.App/VrInputRelay.App.csproj -c Release",
+        "start": "dotnet run --project VrInputRelay.App/VrInputRelay.App.csproj -c Release",
+        "test": "dotnet test VrInputRelay.Tests/VrInputRelay.Tests.csproj -c Release"
+    }
+}

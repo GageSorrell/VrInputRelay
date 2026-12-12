@@ -1,0 +1,17 @@
+{
+    "name": "quest-input-forwarder",
+    "version": "0.1.0",
+    "description": "Forward the Windows keyboard to a Quest headset as a Bluetooth LE keyboard.",
+    "license": "MIT",
+    "author": {
+        "name": "Gage Sorrell",
+        "email": "gage@sorrell.sh",
+        "url": "https://sorrell.sh"
+    },
+    "type": "module",
+    "private": true,
+    "dependencies": {
+        "@effect/platform-node": "4.2.1",
+        "effect": "4.2.1"
+    }
+}
